@@ -90,8 +90,8 @@ Check with `cargo --version`.
 **3. Download Tellurium Nitro and its engine,** side by side in one folder:
 
 ```bash
-git clone https://github.com/gshinkim/libroadrunner_nitro.git
-git clone https://github.com/gshinkim/tellurium-nitro.git
+git clone https://github.com/gshinkimchi/libroadrunner_nitro.git
+git clone https://github.com/gshinkimchi/tellurium-nitro.git
 cd tellurium-nitro
 ```
 
@@ -168,7 +168,7 @@ MATLAB, Julia, R, C#, Delphi and others. Nitro's engine provides the same thing:
 `rrc_types.h`, `rrc_utilities.h`) with the same names, arguments and memory rules. It does not need Python,
 libroadrunner or libsbml.
 
-It is built from the engine's repository, [libroadrunner_nitro](https://github.com/gshinkim/libroadrunner_nitro),
+It is built from the engine's repository, [libroadrunner_nitro](https://github.com/gshinkimchi/libroadrunner_nitro),
 whose README explains how to build it, use it from C, Python (ctypes), MATLAB, Julia and C#, switch an existing
 libroadrunner program to it, and where it differs from libroadrunner's C API (only where libroadrunner's was wrong).
 
@@ -262,7 +262,7 @@ Three versions are compared:
 | Version | What does the math |
 |---|---|
 | Regular tellurium (PyPI 2.2.13.1, libroadrunner 2.10.0) | roadrunner (C++) |
-| [Tellurium Turbo](https://github.com/gshinkim/tellurium-turbo) | roadrunner (C++); adds batched, parallel `te.controlCoefficients` and optional GPU |
+| [Tellurium Turbo](https://github.com/gshinkimchi/tellurium-turbo) | roadrunner (C++); adds batched, parallel `te.controlCoefficients` and optional GPU |
 | **Tellurium Nitro** (this repo) | Rust engine `roadrunner_nitro` + JIT (no libroadrunner) |
 
 Each task runs in a fresh process. Reproduce with `python benchmarks/run.py`, which writes `benchmarks/results.md`
@@ -429,7 +429,7 @@ Technical rewrite spec: [`docs/roadrunner-rs-spec.md`](docs/roadrunner-rs-spec.m
   Rust core in its `src/rr/`) that adds tellurium's helpers: plotting, export, `gillespie`, the short Jarnac names.
   `simulateBatch`, sensitivities and `te.controlCoefficients` use the batch model built by
   `roadrunner_nitro`'s `from_sbml` (`rrs_bridge.from_sbml` here).
-- **Rust engine** ([libroadrunner_nitro](https://github.com/gshinkim/libroadrunner_nitro), Python module
+- **Rust engine** ([libroadrunner_nitro](https://github.com/gshinkimchi/libroadrunner_nitro), Python module
   `roadrunner_nitro`):
   - Rate laws become a flat tape with exact symbolic derivatives (Jacobians, elasticities, parameter derivatives).
   - The tape is JIT-compiled to native code with Cranelift after 2000 evaluations, so short one-shot runs don't pay
@@ -566,7 +566,7 @@ for large models with many samples. CUDA was not benchmarked.
 ## Changed files (vs sys-bio/tellurium)
 
 - `libroadrunner_nitro/` (new, since moved to its own repository,
-  [libroadrunner_nitro](https://github.com/gshinkim/libroadrunner_nitro)): Rust engine `roadrunner_nitro`
+  [libroadrunner_nitro](https://github.com/gshinkimchi/libroadrunner_nitro)): Rust engine `roadrunner_nitro`
   - `src/expr.rs` tape + derivatives, `src/jit.rs` Cranelift JIT, `src/model.rs` solvers/integrators/events/SSA/MCA,
     `src/sens.rs` sensitivities, `src/rand.rs` `distrib` random draws, `src/fixed.rs` euler/rk4/rk45
   - `src/sbml/` SBML reader, model editing, level/version conversion; `src/rr/` the RoadRunner core;
